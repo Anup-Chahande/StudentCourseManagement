@@ -1,0 +1,66 @@
+<!--<!DOCTYPE html>
+<body>
+    <form action="/addcourse" method="post">
+
+         Hidden ID for updating 
+        <input type="hidden" name="id" th:value="${upcds != null ? upcds.id : ''}" />
+
+        <h1>Course Name</h1>
+        <input type="text" name="coursename"
+               th:value="${upcds != null ? upcds.coursename : ''}" />
+
+        <h1>Date</h1>
+        <input type="date" name="date"
+               th:value="${upcds != null ? upcds.date : ''}" />
+
+        <h1>Course Head</h1>
+        <input type="text" name="coursehead"
+               th:value="${upcds != null ? upcds.coursehead : ''}" />
+
+        <input type="submit" value="Submit" />
+    </form>
+</body>
+</html>
+-->
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Course</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+</head>
+<body class="bg-light">
+<div class="container py-4">
+    <div class="card shadow-sm">
+        <div class="card-header">
+            <h1 class="h4 mb-0">Add / Update Course</h1>
+        </div>
+        <div class="card-body">
+            <form th:action="@{/addcourse}" method="post">
+                <input type="hidden" name="id" th:value="${upcds != null ? upcds.id : ''}" />
+
+                <div class="mb-3">
+                    <label class="form-label">Course Name</label>
+                    <input class="form-control" type="text" name="coursename" th:value="${upcds != null ? upcds.coursename : ''}" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Course Head</label>
+                    <input class="form-control" type="text" name="coursehead" th:value="${upcds != null ? upcds.coursehead : ''}" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Date</label>
+                    <input class="form-control" type="date" name="date" th:value="${upcds != null ? upcds.date : ''}" />
+                </div>
+
+                <button type="submit" class="btn btn-primary">Save Course</button>
+                <a th:href="@{/allcourse}" class="btn btn-secondary ms-2">Back to Courses</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

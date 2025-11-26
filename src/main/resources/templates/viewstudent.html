@@ -1,0 +1,131 @@
+<!--<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	
+</head>
+<body>
+	<table>
+		<tr>
+			<th>Full name </th>
+			<th>Email</th>
+			<th>Moblie</th>
+			<th>Date of birth </th>
+			<th>Gender </th>
+			<th>Course Selection </th>
+			<th>Collage Institute </th>
+			<th>Year Semester </th>
+			<th>Permanent Addresss </th>
+			<th>Password </th>
+			<th>Action</th>
+
+		</tr>
+		<tr th:each="s : ${studs}">
+		       <td th:text="${s.fullname}"></td>
+		       <td th:text="${s.email}"></td>
+		       <td th:text="${s.mobile}"></td>
+		       <td th:text="${s.dateofbirth}"></td>
+		       <td th:text="${s.gender}"></td>
+		       <td th:text="${s.selectcourse}"></td>
+		       <td th:text="${s.collage}"></td>
+		       <td th:text="${s.yearsemester}"></td>
+		       <td th:text="${s.address}"></td>
+		       <td th:text="${s.password}"></td>
+			   <td>
+			             <a th:href="@{/update/{id}(id=${s.id})}">Update</a> 
+			             <a th:href="@{/delete/{id}(id=${s.id})}">Delete</a>
+			         </td>
+		      
+</tr>
+		
+		
+	</table>
+
+	
+	
+</body>-->
+
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <!-- Bootstrap -->
+    <link rel="stylesheet" 
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+
+<body class="p-4">
+
+    <div class="container">
+
+        <h2 class="mb-3 text-center">Student List</h2>
+
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover text-center">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Full name</th>
+                        <th>Email</th>
+                        <th>Mobile</th>
+                        <th>Date of Birth</th>
+                        <th>Gender</th>
+                        <th>Course Selection</th>
+                        <th>College</th>
+                        <th>Year / Semester</th>
+                        <th>Permanent Address</th>
+                        <th>Password</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr th:each="s : ${studs}">
+                        <td th:text="${s.fullname}"></td>
+                        <td th:text="${s.email}"></td>
+                        <td th:text="${s.mobile}"></td>
+                        <td th:text="${s.dateofbirth}"></td>
+                        <td th:text="${s.gender}"></td>
+                        <td th:text="${s.selectcourse}"></td>
+                        <td th:text="${s.collage}"></td>
+                        <td th:text="${s.yearsemester}"></td>
+                        <td th:text="${s.address}"></td>
+                        <td th:text="${s.password}"></td>
+
+                        <td>
+                            <a th:href="@{/update/{id}(id=${s.id})}" 
+                               class="btn btn-primary btn-sm">Update</a>
+
+                            <a th:href="@{/delete/{id}(id=${s.id})}" 
+                               class="btn btn-danger btn-sm mt-1">Delete</a>
+                        </td>
+						
+						
+						
+						
+						
+						
+						
+						
+			
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+
+		
+		
+		<br>
+		<br>
+				
+		
+			<a th:href="@{/courseandstudents}" class="btn btn-sm btn-warning">Studentandcourse</a>
+
+								
+		
+    </div>
+
+</body>
+</html>
+
+
